@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AO Rewards - Tarefas USDT</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #fff; margin: 0; padding: 16px; }
+    .card { background: #1e293b; border-radius: 12px; padding: 15px; margin-bottom: 12px; }
+    .saldo { background: linear-gradient(135deg, #0284c7, #2563eb); text-align: center; }
+    .btn { background: #22c55e; color: #0f172a; border: none; padding: 10px 14px; border-radius: 8px; font-weight: bold; width: 100%; cursor: pointer; font-size: 14px; }
+    .btn-sec { background: #334155; color: #fff; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card saldo">
+    <p id="user">Olá, Usuário!</p>
+    <h1 id="bal">0.00 USDT</h1>
+  </div>
+
+  <div class="card">
+    <h3>1. Entrar no Canal Oficial (+0.05 USDT)</h3>
+    <button class="btn" onclick="fazerTarefa(0.05, 'https://t.me')">Fazer Tarefa</button>
+  </div>
+
+  <div class="card">
+    <h3>2. Cadastro no Link Parceiro (+0.15 USDT)</h3>
+    <button class="btn" onclick="fazerTarefa(0.15, 'https://seu-link-afiliado.com')">Fazer Tarefa</button>
+  </div>
+
+  <div class="card">
+    <h3>3. Convidar Amigos (+0.02 USDT por amigo)</h3>
+    <button class="btn btn-sec" onclick="convidar()">Copiar Meu Link de Convite</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+    let userId = "0";
+    if (tg.initDataUnsafe.user) {
+      document.getElementById('user').innerText = "Olá, " + tg.initDataUnsafe.user.first_name + "!";
+      userId = tg.initDataUnsafe.user.id;
+    }
+    let total = 0;
+    function fazerTarefa(valor, link) {
+      window.open(link, '_blank');
+      total += valor;
+      document.getElementById('bal').innerText = total.toFixed(2) + " USDT";
+      tg.sendData(JSON.stringify({ acao: "tarefa_concluida", ganho: valor }));
+    }
+    function convidar() {
+      const linkConvite = "https://t.me" + userId;
+      navigator.clipboard.writeText(linkConvite);
+      alert("Link copiado: " + linkConvite);
+    }
+  </script>
+</body>
+</html>
